@@ -22,15 +22,17 @@ class Solution {
         if(root == null || hs.contains(root)){
             return;
         }
+        hs.add(root);
         if(k==0){
             ans.add(root.val);
-            hs.add(root);
+            return;
         }
         hs.add(root);
         solve(root.left,hm, hs,ans,k-1);
         solve(root.right,hm, hs,ans,k-1);
         solve(hm.get(root),hm, hs,ans,k-1);
     }
+
     public void buildMap(TreeNode root, TreeNode parent, HashMap<TreeNode, TreeNode> hm){
         if(root == null)return;
 

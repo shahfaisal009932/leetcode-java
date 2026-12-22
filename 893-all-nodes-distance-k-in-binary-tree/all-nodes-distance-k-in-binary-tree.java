@@ -22,9 +22,9 @@ class Solution {
         if(root == null || hs.contains(root)){
             return;
         }
-        hs.add(root);
         if(k==0){
             ans.add(root.val);
+            hs.add(root);
             return;
         }
         hs.add(root);
